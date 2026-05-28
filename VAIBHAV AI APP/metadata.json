@@ -1,0 +1,10 @@
+{
+  "name": "VAIBHAV - Elite Educational AI",
+  "description": "An elite educational and career-guidance AI for Indian students (CBSE, JEE aspirants) focusing on academic mastery and mental clarity.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

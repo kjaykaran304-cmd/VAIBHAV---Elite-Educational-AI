@@ -1,0 +1,340 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Outfit", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  font-size: 1.05rem;
+  background-color: #030305;
+  color: #fafafa;
+  background-image: 
+    radial-gradient(circle at 0% 0%, rgba(79, 70, 229, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.03) 0%, transparent 50%);
+  background-attachment: fixed;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Global mobile interactive & scrolling performance overrides */
+button,
+a,
+select,
+input,
+textarea,
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.overflow-y-auto,
+.overflow-x-auto,
+textarea {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Hardware accelerated layer guidelines to eliminate animation frame-drops on mobile */
+.transform-gpu,
+.glass {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+  will-change: transform;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-indigo {
+  background: rgba(99, 102, 241, 0.05);
+  border-color: rgba(99, 102, 241, 0.1);
+}
+
+.glass-emerald {
+  background: rgba(16, 185, 129, 0.05);
+  border-color: rgba(16, 185, 129, 0.1);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* KaTeX Responsiveness Fixes */
+.katex {
+  font-size: 1.05em !important;
+  white-space: nowrap !important;
+}
+
+.katex-display {
+  padding: 1rem 0 !important;
+  margin: 0.5rem 0 !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  max-width: 100% !important;
+  display: block !important;
+}
+
+.katex-display > .katex {
+  white-space: nowrap !important;
+}
+
+/* Ensure inline math doesn't break layout */
+.katex-html {
+  max-width: 100% !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+  overflow: visible !important;
+}
+
+.katex-mathml {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  position: absolute !important;
+}
+
+/* --- LIGHT ACADEMIC THEME OVERRIDES --- */
+body.light-academic {
+  background-color: #f7f6f3 !important; /* Premium study-optimized warm paper/ivory tone */
+  color: #1a1e26 !important; /* Deep charcoal for perfect daytime readability */
+  background-image: 
+    radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.05) 0%, transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(16, 185, 129, 0.04) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.01) 0%, transparent 50%) !important;
+}
+
+/* Glass and dark background panels mapped to light study cards */
+body.light-academic .glass {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(20px);
+  border-color: rgba(99, 102, 241, 0.12) !important;
+  box-shadow: 0 4px 30px -4px rgba(0, 0, 0, 0.03), 0 2px 12px -2px rgba(0, 0, 0, 0.02) !important;
+}
+
+body.light-academic .bg-zinc-950\/40 {
+  background-color: rgba(255, 255, 255, 0.7) !important;
+}
+
+body.light-academic .bg-zinc-950\/80 {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+}
+
+body.light-academic .bg-zinc-950\/90 {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+body.light-academic .bg-zinc-900\/50 {
+  background-color: rgba(235, 237, 240, 0.8) !important;
+}
+
+body.light-academic .bg-zinc-950 {
+  background-color: #f7f6f3 !important;
+}
+
+body.light-academic .bg-white\/5 {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+body.light-academic .bg-white\/10 {
+  background-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+body.light-academic .bg-zinc-800\/30 {
+  background-color: rgba(0, 0, 0, 0.03) !important;
+}
+
+body.light-academic .border-white\/5 {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+body.light-academic .border-white\/10 {
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+body.light-academic .border-l-white\/10 {
+  border-left-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Accent element colors and text */
+body.light-academic .text-white,
+body.light-academic .text-zinc-100 {
+  color: #0f172a !important; /* Elegant Slate 900 */
+}
+
+body.light-academic .text-zinc-200 {
+  color: #1e293b !important; /* Slate 800 */
+}
+
+body.light-academic .text-zinc-300 {
+  color: #334155 !important; /* Slate 700 */
+}
+
+body.light-academic .text-zinc-400 {
+  color: #475569 !important; /* Slate 600 */
+}
+
+body.light-academic .text-zinc-500 {
+  color: #64748b !important; /* Slate 500 */
+}
+
+body.light-academic .text-zinc-600 {
+  color: #94a3b8 !important; /* Slate 400 */
+}
+
+/* Navigation tabs in Light Academic */
+body.light-academic .hover\:text-zinc-100:hover, 
+body.light-academic .hover\:text-zinc-300:hover {
+  color: #0f172a !important;
+}
+
+body.light-academic .hover\:bg-white\/5:hover {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+body.light-academic .hover\:bg-white\/10:hover {
+  background-color: rgba(0, 0, 0, 0.07) !important;
+}
+
+/* Selection overlay for light study context */
+body.light-academic ::selection {
+  background-color: rgba(79, 70, 229, 0.15) !important;
+  color: #1e1b4b !important;
+}
+
+/* Inputs, Textareas, Select dropdown styling */
+body.light-academic textarea,
+body.light-academic input[type="text"],
+body.light-academic select {
+  color: #0f172a !important;
+  background-color: transparent !important;
+}
+
+body.light-academic select option {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+body.light-academic .placeholder-zinc-700::placeholder {
+  color: #94a3b8 !important; /* Refined Slate 400 */
+}
+
+/* History lists, copying status indicators and lists */
+body.light-academic .bg-gradient-to-br.from-indigo-500\/5.to-emerald-500\/5 {
+  background-image: linear-gradient(to bottom right, rgba(99, 102, 241, 0.03), rgba(16, 185, 129, 0.02)) !important;
+}
+
+body.light-academic .group-hover\:text-indigo-400,
+body.light-academic .hover\:text-indigo-100:hover {
+  color: #4f46e5 !important;
+}
+
+body.light-academic .group-hover\:text-emerald-400,
+body.light-academic .hover\:text-emerald-100:hover {
+  color: #059669 !important;
+}
+
+/* Scrollbar styling for Light theme */
+body.light-academic ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+body.light-academic ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* LaTeX KaTeX custom overrides for Light theme */
+body.light-academic .katex {
+  color: #1e293b !important;
+}
+
+/* Markdown typography and prose elements */
+body.light-academic .prose {
+  color: #334155 !important;
+}
+
+body.light-academic .prose-invert h1,
+body.light-academic .prose-invert h2,
+body.light-academic .prose-invert h3,
+body.light-academic .prose-invert h4,
+body.light-academic .prose-invert strong {
+  color: #0c111d !important;
+}
+
+body.light-academic .prose-invert p,
+body.light-academic .prose-invert ul,
+body.light-academic .prose-invert ol,
+body.light-academic .prose-invert li,
+body.light-academic .prose-invert th,
+body.light-academic .prose-invert td {
+  color: #2d3748 !important;
+}
+
+body.light-academic .prose-invert blockquote {
+  background-color: rgba(99, 102, 241, 0.05) !important;
+  color: #312e81 !important;
+  border-left-color: #4f46e5 !important;
+}
+
+body.light-academic .prose-invert code {
+  background-color: #f1f5f9 !important;
+  color: #4f46e5 !important;
+  border: 1.5px solid #e2e8f0 !important;
+}
+
+body.light-academic .prose-invert pre {
+  background-color: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04) !important;
+}
+
+body.light-academic .prose-invert pre code {
+  background-color: transparent !important;
+  border: none !important;
+  color: #0f172a !important;
+}
+
+/* TTS buttons high contrast overrides for light theme */
+body.light-academic .bg-indigo-500\/10 {
+  background-color: rgba(79, 70, 229, 0.09) !important;
+  color: #4f46e5 !important;
+  border-color: rgba(79, 70, 229, 0.25) !important;
+}
+
+body.light-academic .bg-emerald-500\/10 {
+  background-color: rgba(5, 150, 105, 0.09) !important;
+  color: #059669 !important;
+  border-color: rgba(5, 150, 105, 0.25) !important;
+}
+
+body.light-academic .bg-red-500\/10 {
+  background-color: rgba(220, 38, 38, 0.09) !important;
+  color: #b91c1c !important;
+  border-color: rgba(220, 38, 38, 0.25) !important;
+}
+
+
